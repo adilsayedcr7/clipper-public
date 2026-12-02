@@ -1,0 +1,18 @@
+# Local database and state
+data/
+*.db
+*.db-journal
+
+# Secrets and environment
+settings.json
+.env
+
+# Logs
+logs/
+*.log
+
+# Temp
+.DS_Store
+
+# Generated on every publish
+hook-insights.json

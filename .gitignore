@@ -1,0 +1,23 @@
+# made by the tool while it runs
+out/
+work/
+logs/
+analytics/
+settings.json
+# 148 MB speech model: download it, see README
+models/
+.DS_Store
+node_modules/
+# compiled from tools/face.swift on first use
+tools/face
+tools/mouth
+# the room: a shared chat between the owner, Claude and Antigravity (see docs in AGENTS.md)
+ROOM.md
+# installers and other large downloads that end up in this folder are never part of the project
+*.exe
+# third-party app copies kept for reference (Clipper Engine, Windows installer), never part of the project
+Referrence/
+# generated knowledge graph, rebuilt by /graphify
+graphify-out/
+# per-streamer campaign rules read from the campaigns' own pages (owner-reviewed)
+campaign-rules/

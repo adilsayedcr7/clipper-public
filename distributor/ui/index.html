@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>Clipper Distro · Control Room</title>
+  <link rel="stylesheet" href="/shared/tokens.css">
+  <link rel="stylesheet" href="/ui/app.css">
+</head>
+<body>
+  <aside class="rail">
+    <div class="rail-brand">
+      <span class="rail-badge">DISTRO</span>
+      <span class="rail-title">Clipper</span>
+    </div>
+    <nav class="rail-nav">
+      <button class="active" data-tab="queue" aria-current="page">Queue</button>
+      <button data-tab="scheduler">Scheduler</button>
+      <button data-tab="analytics">Analytics</button>
+      <button data-tab="accounts">Accounts</button>
+      <button data-tab="bounties">Campaigns</button>
+      <button data-tab="hooks">Hooks</button>
+    </nav>
+    <div class="rail-footer">
+      Port 4848 · Runs on this Mac
+    </div>
+  </aside>
+
+  <main class="workspace">
+    <header class="topbar">
+      <h1 id="page-title" class="topbar-heading">Queue</h1>
+      <div class="status-strip" role="group" aria-label="System status">
+        <span class="status-item">
+          <span class="status-dot"></span>
+          <span id="daemon-status">Running</span>
+        </span>
+        <button type="button" class="status-item" id="btn-network" title="Network egress and US proxy settings">
+          <span id="network-flag" class="btn-glyph"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
+          <span id="network-label" class="status-text">Egress: checking</span>
+          <span id="network-badge" class="badge badge-direct">Checking</span>
+        </button>
+        <button type="button" class="status-item" id="btn-browser-session" title="Open the Chrome session profile used for browser uploads" onclick="launchBrowserSession()">
+          <span class="btn-glyph"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v11H3zM8 20h8M12 16v4"/></svg></span>
+          <span>Chrome session</span>
+          <span class="badge badge-browser">Ready</span>
+        </button>
+        <button type="button" class="status-item" id="btn-tunnel" title="Public link to Distro for your phone; Instagram posting also starts it when needed" onclick="toggleTunnel()">
+          <span class="btn-glyph"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16H7zM11 17h2"/></svg></span>
+          <span id="tunnel-label" class="status-text">Phone link</span>
+          <span id="tunnel-badge" class="badge badge-direct">Off</span>
+        </button>
+        <button type="button" class="status-item" id="btn-folder" title="Choose the folder for Clipper output files">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M3 7h6l2 2h10v9H3z"/></svg>
+          <span id="label-folder" class="status-text">out/</span>
+        </button>
+      </div>
+      <button type="button" class="switch" id="btn-toggle-automation" role="switch" aria-checked="false" title="Toggle automatic publishing on or off">
+        <span id="automation-label">Automation</span>
+        <span id="automation-state" class="switch-state">Paused</span>
+        <span id="automation-dot" class="switch-track" aria-hidden="true"></span>
+      </button>
+    </header>
+
+    <div class="content-pane" id="main-content">
+      <!-- Rendered dynamically by app.js -->
+    </div>
+  </main>
+
+  <script src="/ui/qr.js"></script>
+  <script src="/ui/app.js"></script>
+</body>
+</html>
